@@ -1,0 +1,49 @@
+<DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ page.frontmatter.title }} - {{ site.title }}</title>
+    <meta name="description" content="{{ page.frontmatter.description }}">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="logo">{{ site.title }}</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="content-page">
+            <header>
+                <h1>{{ page.frontmatter.title }}</h1>
+                {% if page.frontmatter.date %}
+                <time>{{ page.frontmatter.date }}</time>
+                {% endif %}
+                {% if page.frontmatter.author %}
+                <span class="author">by {{ page.frontmatter.author }}</span>
+                {% endif %}
+            </header>
+
+            <div class="content">
+                {{ page.content | safe }}
+            </div>
+
+            {% if page.frontmatter.tags %}
+            <div class="tags">
+                {% for tag in page.frontmatter.tags %}
+                <span class="tag">{{ tag }}</span>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 {{ site.author }}. Built with Leaf.</p>
+        </div>
+    </footer>
+</body>
+</html>
